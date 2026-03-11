@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect - Real-Time Chat Application</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-comments"></i>
+                    <h1>ChatConnect</h1>
+                </div>
+                <p>Connect with people in real-time chat rooms</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Choose your username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="Enter username (3-20 characters)"
+                            minlength="3"
+                            maxlength="20"
+                            required
+                            autocomplete="off"
+                        >
+                    </div>
+                    <span class="error-message" id="username-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="avatar-color">Choose your avatar color</label>
+                    <div class="color-picker">
+                        <input type="radio" name="avatar-color" value="#6366f1" id="color1" checked>
+                        <label for="color1" style="background: #6366f1;"></label>
+                        
+                        <input type="radio" name="avatar-color" value="#ec4899" id="color2">
+                        <label for="color2" style="background: #ec4899;"></label>
+                        
+                        <input type="radio" name="avatar-color" value="#10b981" id="color3">
+                        <label for="color3" style="background: #10b981;"></label>
+                        
+                        <input type="radio" name="avatar-color" value="#f59e0b" id="color4">
+                        <label for="color4" style="background: #f59e0b;"></label>
+                        
+                        <input type="radio" name="avatar-color" value="#ef4444" id="color5">
+                        <label for="color5" style="background: #ef4444;"></label>
+                        
+                        <input type="radio" name="avatar-color" value="#8b5cf6" id="color6">
+                        <label for="color6" style="background: #8b5cf6;"></label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Join Chat
+                </button>
+            </form>
+            <div class="login-footer">
+                <p>By joining, you agree to be respectful to all users</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat Screen -->
+    <div id="chat-screen" class="screen">
+        <div class="chat-container">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo-small">
+                        <i class="fas fa-comments"></i>
+                        <span>ChatConnect</span>
+                    </div>
+                    <button class="btn-icon" id="close-sidebar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- User Profile -->
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">
+                        <span id="user-initial"></span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="display-username"></span>
+                        <span class="user-status">
+                            <i class="fas fa-circle"></i> Online
+                        </span>
+                    </div>
+                    <button class="btn-icon" id="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+
+                <!-- Create Room -->
+                <div class="create-room">
+                    <button class="btn btn-secondary btn-block" id="create-room-btn">
+                        <i class="fas fa-plus"></i>
+                        Create New Room
+                    </button>
+                </div>
+
+                <!-- Room List -->
+                <div class="room-list-container">
+                    <h3>
+                        <i class="fas fa-door-open"></i>
+                        Available Rooms
+                    </h3>
+                    <div class="room-list" id="room-list">
+                        <!-- Rooms will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Online Users -->
+                <div class="online-users-container">
+                    <h3>
+                        <i class="fas fa-users"></i>
+                        Online Users
+                        <span class="badge" id="online-count">0</span>
+                    </h3>
+                    <div class="online-users" id="online-users">
+                        <!-- Online users will be dynamically added here -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Main Area -->
+            <main class="chat-main">
+                <!-- Chat Header -->
+                <header class="chat-header">
+                    <button class="btn-icon mobile-menu" id="toggle-sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="room-info">
+                        <h2 id="current-room-name">Select a Room</h2>
+                        <span class="room-members" id="room-members">
+                            <i class="fas fa-user"></i>
+                            <span id="room-member-count">0</span> members
+                        </span>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-icon" id="room-info-btn" title="Room Info">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Welcome Screen (No Room Selected) -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-content">
+                        <i class="fas fa-comments"></i>
+                        <h2>Welcome to ChatConnect!</h2>
+                        <p>Select a room from the sidebar or create a new one to start chatting</p>
+                    </div>
+                </div>
+
+                <!-- Messages Container -->
+                <div class="messages-container" id="messages-container">
+                    <div class="messages" id="messages">
+                        <!-- Messages will be dynamically added here -->
+                    </div>
+                    <div class="typing-indicator" id="typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <!-- Message Input -->
+                <div class="message-input-container" id="message-input-container">
+                    <div class="formatting-toolbar" id="formatting-toolbar">
+                        <button type="button" class="format-btn" data-format="bold" title="Bold (Ctrl+B)">
+                            <i class="fas fa-bold"></i>
+                        </button>
+                        <button type="button" class="format-btn" data-format="italic" title="Italic (Ctrl+I)">
+                            <i class="fas fa-italic"></i>
+                        </button>
+                        <button type="button" class="format-btn" data-format="underline" title="Underline (Ctrl+U)">
+                            <i class="fas fa-underline"></i>
+                        </button>
+                        <button type="button" class="format-btn" data-format="link" title="Insert Link">
+                            <i class="fas fa-link"></i>
+                        </button>
+                        <button type="button" class="format-btn" data-format="code" title="Code">
+                            <i class="fas fa-code"></i>
+                        </button>
+                    </div>
+                    <form id="message-form" class="message-form">
+                        <div class="input-container">
+                            <button type="button" class="btn-icon emoji-btn" id="emoji-btn" title="Emoji">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                            <textarea 
+                                id="message-input" 
+                                placeholder="Type a message..."
+                                rows="1"
+                                maxlength="1000"
+                            ></textarea>
+                            <button type="submit" class="btn-send" id="send-btn" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <!-- Emoji Picker -->
+                    <div class="emoji-picker" id="emoji-picker">
+                        <div class="emoji-list">
+                            <!-- Emojis will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div class="modal" id="create-room-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Create New Room</h3>
+                <button class="btn-icon modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="create-room-form">
+                <div class="form-group">
+                    <label for="room-name">Room Name</label>
+                    <input 
+                        type="text" 
+                        id="room-name" 
+                        placeholder="Enter room name"
+                        minlength="3"
+                        maxlength="30"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="room-description">Description (optional)</label>
+                    <textarea 
+                        id="room-description" 
+                        placeholder="Enter room description"
+                        rows="3"
+                        maxlength="100"
+                    ></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Room Info Modal -->
+    <div class="modal" id="room-info-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> Room Information</h3>
+                <button class="btn-icon modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="room-info-content">
+                <div class="info-item">
+                    <label>Room Name</label>
+                    <span id="info-room-name"></span>
+                </div>
+                <div class="info-item">
+                    <label>Description</label>
+                    <span id="info-room-description"></span>
+                </div>
+                <div class="info-item">
+                    <label>Created By</label>
+                    <span id="info-room-creator"></span>
+                </div>
+                <div class="info-item">
+                    <label>Members</label>
+                    <div class="room-members-list" id="info-room-members"></div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-danger" id="leave-room-btn">
+                    <i class="fas fa-door-open"></i> Leave Room
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/rooms.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
